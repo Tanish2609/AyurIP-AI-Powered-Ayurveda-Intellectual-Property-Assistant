@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ayurip"
+version = "0.1.0"
+description = "AYURIP - multi-agent Ayurveda and IP knowledge assistant"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "AYURIP" }]
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "pydantic>=2.6",
+    "pydantic-settings>=2.0",
+    "python-dotenv>=1.0",
+    "sqlalchemy>=2.0",
+    "langgraph>=0.2",
+    "langchain>=0.3",
+    "langchain-core>=0.3",
+    "langchain-openai>=0.2",
+    "langchain-pinecone>=0.2",
+    "pinecone>=5.0",
+    "rank-bm25>=0.2.2",
+    "pymupdf>=1.24",
+    "sentence-transformers>=2.7",
+    "httpx>=0.27",
+    "tavily-python>=0.7",
+    "tavily>=1.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+
+[project.scripts]
+ayurip-build-index = "ingestion.build_index:main"
+
+[tool.setuptools]
+py-modules = ["config"]
+
+[tool.setuptools.package-data]
+app = ["static/*.html", "static/*.css", "static/*.js"]
+
+[tool.setuptools.packages.find]
+include = [
+    "agents*",
+    "orchestrator*",
+    "retrieval*",
+    "ingestion*",
+    "services*",
+    "storage*",
+    "api*",
+    "app*",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

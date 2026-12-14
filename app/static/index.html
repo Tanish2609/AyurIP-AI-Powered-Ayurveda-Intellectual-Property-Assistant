@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a0a0b">
+    <title>AYURIP</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Conversations">
+        <a class="brand" href="/" aria-label="AYURIP home"><span class="brand-mark">✦</span><span>AYURIP</span></a>
+        <p class="brand-subtitle">Ayurveda · Traditional Knowledge · IP</p>
+        <button class="new-chat" id="new-chat" type="button">＋ <span>New conversation</span></button>
+        <div class="conversation-header"><span>Recent</span><button id="refresh-sessions" type="button" aria-label="Refresh conversations">↻</button></div>
+        <nav class="conversation-list" id="conversation-list" aria-live="polite"></nav>
+        <p class="sidebar-note">Research assistance only. AYURIP does not provide medical or legal advice.</p>
+      </aside>
+      <section class="workspace">
+        <header class="topbar">
+          <div><p class="crumb">AYURIP / Research workspace</p><h1 id="conversation-title">New conversation</h1></div>
+          <div class="health" id="health-status"><span></span><span>Checking system</span></div>
+        </header>
+        <section class="thread" id="thread" aria-live="polite">
+          <div class="welcome" id="welcome">
+            <p class="eyebrow">India-focused research</p>
+            <h2>Clear answers.<br><em>Visible evidence.</em></h2>
+            <p>Explore Ayurveda, traditional knowledge, and intellectual-property awareness with source-grounded answers.</p>
+            <div class="suggestions" aria-label="Suggested questions">
+              <button type="button">How does the TKDL help prevent biopiracy?</button>
+              <button type="button">What is a geographical indication?</button>
+              <button type="button">Explain an Ayurvedic formulation patent.</button>
+            </div>
+          </div>
+        </section>
+        <form class="composer" id="chat-form">
+          <label class="sr-only" for="message">Ask AYURIP</label>
+          <div class="composer-box">
+            <textarea id="message" rows="1" maxlength="8000" placeholder="Ask about Ayurveda, traditional knowledge, or IP…"></textarea>
+            <button id="send" type="submit" aria-label="Send question">↑</button>
+          </div>
+          <p>AYURIP can make mistakes. Check the cited sources before relying on an answer.</p>
+        </form>
+      </section>
+    </main>
+    <template id="message-template">
+      <article class="message">
+        <div class="message-label"></div>
+        <div class="message-content"></div>
+        <div class="message-meta"></div>
+        <details class="trace"><summary>Research details</summary><div></div></details>
+      </article>
+    </template>
+    <script src="/assets/app.js" defer></script>
+  </body>
+</html>
